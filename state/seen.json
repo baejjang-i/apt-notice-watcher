@@ -1,6 +1,8 @@
 {
   "seeded": true,
   "seenIds": [
+    "9920",
+    "9919",
     "9917",
     "9916",
     "9915",
@@ -114,7 +116,7 @@
     "9758"
   ],
   "emptyParseStreak": 0,
-  "lastRunAt": "2026-12-01T02:51:47.884Z",
+  "lastRunAt": "2026-12-01T20:26:00.237Z",
   "lastHeartbeatDate": "2026-11-27",
-  "kakaoFailStreak": 0
+  "kakaoFailStreak": 2
 }
