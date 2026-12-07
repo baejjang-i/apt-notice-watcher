@@ -25,8 +25,7 @@ export default {
   // mid_id 18 = 생활지원센터 공지사항 (사용자가 지정한 게시판)
   // mid_id 4  = 선거관리위원회 공지사항
   boards: {
-    include: ['18'],        // 알림 받을 mid_id 목록
-    // include: ['18', '4'], // 선거관리위원회 공지도 받으려면 이렇게
+    include: ['18', '4'],   // 알림 받을 mid_id 목록 (18=생활지원센터-공지사항, 4=선거관리위원회)
   },
 
   // 제목에 아래 단어가 포함된 것만 알림. 비워두면 전체 알림.
@@ -86,7 +85,7 @@ export default {
   allPosts: {
     enabled: true,
     listUrl: 'http://www.doduck.co.kr/d_c/sub/page.php?page_kind=rpost',
-    excludeBoardLabelIncludes: ['생활지원센터-공지사항'],
+    excludeBoardLabelIncludes: ['생활지원센터-공지사항', '주민자치회-선거관리위원회'],
     statePath: 'state/seen-allposts.json',
   },
 };
