@@ -5,6 +5,7 @@
     "9926",
     "9920",
     "9919",
+    "9918",
     "9917",
     "9916",
     "9915",
@@ -118,7 +119,7 @@
     "9758"
   ],
   "emptyParseStreak": 0,
-  "lastRunAt": "2026-12-07T04:10:13.384Z",
+  "lastRunAt": "2026-12-08T04:36:17.559Z",
   "lastHeartbeatDate": "2026-12-06",
-  "kakaoFailStreak": 1
+  "kakaoFailStreak": 2
 }
