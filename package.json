@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "doduck.co.kr 공지사항 신규 게시글 감지 및 카카오톡/텔레그램 알림",
+  "description": "doduck.co.kr 공지사항 신규 게시글 감지 및 텔레그램/밴드 알림 (카카오톡 발송 비활성화)",
   "engines": {
     "node": ">=20"
   },

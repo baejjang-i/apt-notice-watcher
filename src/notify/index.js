@@ -16,7 +16,8 @@ async function token() {
 }
 
 /**
- * 카카오를 주채널로, 텔레그램을 보조/폴백으로 발송합니다.
+ * 카카오(config.notify.kakao.enabled=true일 때)와 텔레그램으로 발송합니다.
+ * 카카오가 꺼져 있으면 카카오 토큰 갱신·발송을 전혀 호출하지 않습니다.
  * 카카오 발송이 실패해도 텔레그램으로는 반드시 나가도록 서로를 격리합니다.
  * 입주민 구독용 채널(텔레그램 채널·네이버 밴드)이 설정되어 있으면 그쪽에도 함께 발행합니다.
  * @returns {{kakao,telegram,channel,band: 'sent'|'failed'|'off', errors: string[]}}

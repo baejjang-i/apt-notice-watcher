@@ -120,8 +120,11 @@ async function main() {
     } else {
       console.error(`[error] ${item.id} 전 채널 발송 실패: ${res.errors.join(' | ')}`);
     }
-    if (res.kakao === 'failed') state.kakaoFailStreak += 1;
-    else if (res.kakao === 'sent') state.kakaoFailStreak = 0;
+    // 카카오 발송이 꺼져 있으면(config.notify.kakao.enabled=false) 실패 카운트를 갱신하지 않습니다.
+    if (config.notify.kakao.enabled) {
+      if (res.kakao === 'failed') state.kakaoFailStreak += 1;
+      else if (res.kakao === 'sent') state.kakaoFailStreak = 0;
+    }
 
     // 이미지는 텍스트 알림이 최소 한 곳에는 나간 뒤 이어서 전송합니다 (카카오 미지원).
     if (images.length && (res.telegram === 'sent' || res.channel === 'sent')) {
@@ -133,13 +136,15 @@ async function main() {
   }
 
   // 4) 카카오만 계속 실패하면 알려줍니다 (텔레그램으로는 계속 오는 상황)
-  if (state.kakaoFailStreak >= 3) {
+  if (!config.notify.kakao.enabled) {
+    state.kakaoFailStreak = 0; // 카카오 발송 중지 — 남아 있던 실패 카운트도 초기화
+  } else if (state.kakaoFailStreak >= 3) {
     await notifier.alert(`카카오 발송이 ${state.kakaoFailStreak}회 연속 실패했습니다. 토큰 확인이 필요합니다.`);
     state.kakaoFailStreak = 0;
   }
 
   // 5) refresh_token이 갱신되면 즉시 교체해야 합니다 (놓치면 두 달 뒤 정지)
-  if (notifier.pendingRefreshToken) {
+  if (config.notify.kakao.enabled && notifier.pendingRefreshToken) {
     const { newRefreshToken, refreshExpiresIn } = notifier.pendingRefreshToken;
     await notifier.alert(
       `카카오 refresh_token이 갱신되었습니다. GitHub Secrets의 KAKAO_REFRESH_TOKEN을 아래 값으로 교체하세요.\n` +
